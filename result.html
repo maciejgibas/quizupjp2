@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wynik Quizu — Druk 3D</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ✅ Logo w prawym górnym rogu -->
+  <img src="logo png.png" alt="Logo uczelni" class="corner-logo">
+
+  <div class="result-page">
+    <div class="card result-card">
+      <h1 id="result-title">🎉 Gratulacje!</h1>
+      <p id="result-text"></p>
+      <p id="feedback"></p>
+      <button class="btn primary" onclick="window.location.href='index.html'">Zagraj ponownie</button>
+    </div>
+  </div>
+
+  <script>
+    // Odczytaj wynik z localStorage
+    const resultData = JSON.parse(localStorage.getItem("quizResult"));
+    const resultTitle = document.getElementById("result-title");
+    const resultText = document.getElementById("result-text");
+    const feedback = document.getElementById("feedback");
+
+    if (resultData) {
+      const { score, total } = resultData;
+      const percent = Math.round((score / total) * 100);
+      resultText.textContent = `Twój wynik: ${score} / ${total} (${percent}%)`;
+
+      // 🔹 Zmieniamy tytuł w zależności od wyniku
+      if (percent <= 50) {
+        resultTitle.textContent = "💪 Dobra próba!";
+      } else {
+        resultTitle.textContent = "🎉 Gratulacje!";
+      }
+
+      // 🔹 Komunikaty zwrotne
+      if (percent === 100) {
+        feedback.textContent = "Perfekcyjnie! Brawo!";
+      } else if (percent >= 80) {
+        feedback.textContent = "Świetny wynik — bardzo dobrze znasz temat druku 3D!";
+      } else if (percent > 50) {
+        feedback.textContent = "Nieźle! Spróbuj jeszcze raz, aby poprawić wynik.";
+      } else {
+        feedback.textContent = "Nie poddawaj się! Warto powtórzyć materiał i spróbować ponownie.";
+      }
+    } else {
+      resultText.textContent = "Brak danych o wyniku.";
+      feedback.textContent = "";
+    }
+  </script>
+</body>
+</html>

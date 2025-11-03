@@ -1,0 +1,328 @@
+:root {
+  --bg: #f4f7fb;
+  --accent: #9b193f;
+  --accent-light: #b9204c;
+  --muted: #666;
+  --radius: 12px;
+  --success: #1e8f5d;
+  --danger: #d25c5c;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #111827;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 16px;
+  min-height: 100vh;
+}
+
+/* --- Quiz container --- */
+.quiz-container {
+  max-width: 700px;
+  width: 100%;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* --- Cards and questions --- */
+.card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+#question-number {
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+#question-text {
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  padding: 10px 14px;
+  border: 1px solid #dbe2eb;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+}
+
+.option:hover {
+  border-color: var(--accent-light);
+  transform: translateY(-1px);
+}
+
+.option.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.option.selected strong {
+  color: #fff;
+}
+
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+}
+
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: var(--accent-light);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(155, 25, 63, 0.2);
+}
+
+/* --- Progress bar --- */
+.progress-bar {
+  width: 100%;
+  background: #dce4f0;
+  border-radius: var(--radius);
+  height: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.progress {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* --- Results page --- */
+.result-page {
+  display: flex;
+  justify-content: center; /* horizontal center */
+  align-items: flex-start; /* top alignment */
+  min-height: 100vh;
+  padding-top: 50px;
+  background: var(--bg);
+}
+
+.result-card {
+  text-align: center;
+  padding: 40px 30px;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  max-width: 600px;
+  width: 90%;
+  position: relative;
+  animation: fadeInDown 0.6s ease-out;
+}
+
+/* Accent bar on top of the result card */
+.result-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 8px;
+  width: 100%;
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+  background: var(--accent);
+}
+
+/* Result text styling */
+.result-card h1 {
+  color: var(--accent);
+  margin-bottom: 16px;
+  font-size: 2rem;
+}
+
+.result-card p {
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 1.2em;
+  line-height: 1.6;
+}
+
+/* Fade-in animation */
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Corner logo --- */
+.corner-logo {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  width: 70px;
+  height: auto;
+  z-index: 1000;
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+}
+
+.corner-logo:hover {
+  opacity: 1;
+}
+
+/* --- General responsiveness --- */
+* {
+  box-sizing: border-box;
+}
+
+h1, h2, h3, p {
+  max-width: 100%;
+  word-wrap: break-word;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: inherit;
+  padding: 5px 10px;
+  display: block;
+}
+
+.content {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  flex: 1 1 calc(33.333% - 20px);
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #f2f2f2;
+}
+
+/* --- Tablet --- */
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card {
+    flex: 1 1 calc(50% - 20px);
+  }
+  .corner-logo {
+    width: 60px;
+    top: 8px;
+    right: 8px;
+  }
+  .result-card {
+    padding: 30px 20px;
+  }
+}
+
+/* --- Mobile --- */
+@media (max-width: 480px) {
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.3rem; }
+  h3 { font-size: 1.1rem; }
+  p  { font-size: 0.95rem; }
+
+  .content {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .card {
+    flex: 1 1 100%;
+  }
+
+  nav ul {
+    gap: 5px;
+  }
+
+  .corner-logo {
+    position: fixed;
+    top: 8px;
+    right: 8px;
+    width: 55px;
+  }
+
+  body {
+    padding-top: 80px; /* to avoid logo overlap */
+  }
+
+  .result-card {
+    padding: 25px 15px;
+  }
+
+  .result-card h1 {
+    font-size: 1.6rem;
+  }
+
+  .result-card p {
+    font-size: 1rem;
+  }
+}
